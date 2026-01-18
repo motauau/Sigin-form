@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #121212;
+            color: white;
+        }
+
+        .signin,
+        .login,
+        .forget {
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .signin-check {
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            background-color: #2b2b2b;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            color: #eee;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #666;
+            background-color: #333;
+        }
+
+        input::placeholder {
+            color: #777;
+        }
+
+        .signin-check input {
+            padding-right: 45px;
+        }
+
+        .signin-check img {
+            position: absolute;
+            right: 15px;
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .signin-check img[src=""],
+        .signin-check img:not([src]) {
+            display: none;
+        }
+
+        .eye,
+        .eye-login,
+        .eye-forget {
+            cursor: pointer;
+        }
+
+        button {
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            width: 100%;
+        }
+
+        .signin-btn,
+        .login-btn,
+        .update {
+            background-color: white;
+            color: black;
+            margin-top: 10px;
+        }
+
+        .signin-btn:hover,
+        .login-btn:hover,
+        .update:hover {
+            background-color: #e6e6e6;
+            transform: translateY(-1px);
+        }
+
+        .signin-btn:disabled {
+            background-color: #444;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .forget-btn {
+            background: transparent;
+            color: #888;
+            font-size: 14px;
+            text-align: right;
+            padding: 0;
+            margin: -5px 0 5px 0;
+            width: fit-content;
+            align-self: flex-end;
+            font-weight: 400;
+        }
+
+        .forget-btn:hover {
+            color: white;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            border: 1px solid #444;
+            color: #ddd;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            border-color: #777;
+            background-color: #2b2b2b;
+        }
+
+        .hide {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <form class="signin">
+        <h2>Sign In</h2>
+        <div class="signin-check">
+            <input type="email" class="email" placeholder="Enter your email address" required>
+            <img class="iconfore" src="" alt="">
+        </div>
+
+        <div class="signin-check">
+            <input type="password" class="password" placeholder="Enter your Paswword" required>
+            <img src="donot.svg" class="eye" alt="">
+        </div>
+
+        <div class="signin-check">
+            <input type="text" class="name checker" placeholder="Enter your name for the id" required>
+            <img class="iconforn" src="" alt="">
+        </div>
+        <button class="signin-btn">Sign in</button>
+        <button type="button" class="nav-btn to-login">Already have an account? Login</button>
+    </form>
+
+    <form class="login hide">
+        <h2>Login</h2>
+        <input type="text" class="userName" placeholder="Enter your user name" required>
+
+        <div class="signin-check">
+            <input type="password" class="userpassword" placeholder="Enter your id password" required>
+            <img src="donot.svg" class="eye-login" alt="">
+        </div>
+
+        <button class="login-btn">Login</button>
+        <button type="button" class="forget-btn">Forget Password?</button>
+        <button type="button" class="nav-btn to-signin">Create new account</button>
+    </form>
+
+    <form class="forget hide">
+        <h2>Reset Password</h2>
+        <input type="text" placeholder="Enter your user name" class="forget-name" required>
+
+        <div class="signin-check">
+            <input type="password" placeholder="Enter your new password" class="forget-password" required>
+            <img src="donot.svg" class="eye-forget" alt="">
+        </div>
+
+        <button class="update">Update</button>
+        <button type="button" class="nav-btn back-to-login">Back to Login</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
